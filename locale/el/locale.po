@@ -14,7 +14,7 @@ msgstr "OJSBR Webhook"
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.description"
-msgstr "Στέλνει webhooks όταν δημιουργείται μια υποβολή ή όταν ένα άρθρο δημοσιεύεται πραγματικά."
+msgstr "Αποστέλλει webhooks σε συμβάντα υποβολών, αξιολόγησης, συντακτικών αποφάσεων, δημοσίευσης και τευχών."
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.settings.webhookUrl"
@@ -22,7 +22,7 @@ msgstr "URL webhook"
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.settings.webhookUrl.description"
-msgstr "Εισαγάγετε τη διεύθυνση URL που θα λαμβάνει τα συμβάντα υποβολής και δημοσίευσης."
+msgstr "Η διεύθυνση URL που λαμβάνει τα συμβάντα: μια διεύθυνση http ή https."
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.settings.webhookSecret"
@@ -34,11 +34,11 @@ msgstr "Προαιρετικό μυστικό για υπογραφή του pay
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.settings.endpoints.description"
-msgstr "Καταχωρίστε ένα ή περισσότερα τελικά σημεία και επιλέξτε ποια συμβάντα θα λαμβάνει το καθένα."
+msgstr "Καταχωρίστε ένα ή περισσότερα τελικά σημεία και επιλέξτε τα συμβάντα που λαμβάνει το καθένα. Ένα ανενεργό τελικό σημείο διατηρείται, αλλά δεν λαμβάνει τίποτα. Τα άρθρα που έχουν προγραμματιστεί σε μελλοντικά τεύχη ενεργοποιούν το «Το άρθρο δημοσιεύτηκε» μόνο όταν δημοσιευτεί το τεύχος."
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.event.submissionCreated"
-msgstr "Νέα υποβολή"
+msgstr "Η υποβολή ξεκίνησε"
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.event.publicationCreated"
@@ -91,3 +91,155 @@ msgstr "Η δοκιμή στάλθηκε. HTTP {$status}"
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.settings.testFailedStatus"
 msgstr "Η δοκιμή απέτυχε. HTTP {$status} {$error}"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.submissionSubmitted"
+msgstr "Η υποβολή ολοκληρώθηκε από τον συγγραφέα"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.submissionStatusChanged"
+msgstr "Η κατάσταση της υποβολής άλλαξε"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.submissionDeleted"
+msgstr "Η υποβολή διαγράφηκε"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.submissionFileUploaded"
+msgstr "Το αρχείο μεταφορτώθηκε"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.decisionRecorded"
+msgstr "Η συντακτική απόφαση καταχωρίστηκε"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.decisionRecommended"
+msgstr "Η συντακτική σύσταση διατυπώθηκε"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.participantAssigned"
+msgstr "Ο συμμετέχων ανατέθηκε"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.participantRemoved"
+msgstr "Ο συμμετέχων αφαιρέθηκε"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewAssigned"
+msgstr "Ο αξιολογητής ανατέθηκε"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewAccepted"
+msgstr "Το αίτημα αξιολόγησης έγινε αποδεκτό"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewDeclined"
+msgstr "Το αίτημα αξιολόγησης απορρίφθηκε"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewSubmitted"
+msgstr "Η αξιολόγηση υποβλήθηκε"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewCancelled"
+msgstr "Η ανάθεση του αξιολογητή ακυρώθηκε"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewReinstated"
+msgstr "Ο αξιολογητής επαναφέρθηκε"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewConfirmed"
+msgstr "Η αξιολόγηση επιβεβαιώθηκε από τον επιμελητή"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.publicationUnpublished"
+msgstr "Η δημοσίευση του άρθρου αποσύρθηκε"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.publicationVersionCreated"
+msgstr "Δημιουργήθηκε νέα έκδοση"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.issuePublished"
+msgstr "Το τεύχος δημοσιεύτηκε"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.issueUnpublished"
+msgstr "Η δημοσίευση του τεύχους αποσύρθηκε"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.all"
+msgstr "Όλα τα συμβάντα, συμπεριλαμβανομένων όσων θα προστεθούν σε μελλοντικές εκδόσεις"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.group.submission"
+msgstr "Υποβολή"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.group.editorial"
+msgstr "Συντακτική ροή εργασιών"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.group.review"
+msgstr "Αξιολόγηση"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.group.publication"
+msgstr "Δημοσίευση"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.group.issue"
+msgstr "Τεύχη"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.events"
+msgstr "Συμβάντα"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.active"
+msgstr "Ενεργό"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.testEvent"
+msgstr "Συμβάν προς δοκιμή"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.missingEvents"
+msgstr "Επιλέξτε τουλάχιστον ένα συμβάν για κάθε τελικό σημείο που έχει URL."
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries"
+msgstr "Πρόσφατες παραδόσεις"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.description"
+msgstr "Οι τελευταίες απόπειρες παράδοσης αυτού του περιοδικού, συμπεριλαμβανομένων των δοκιμών. Μια αποτυχημένη παράδοση επαναλαμβάνεται αυτόματα μερικές φορές."
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.empty"
+msgstr "Δεν υπάρχουν ακόμη παραδόσεις."
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.date"
+msgstr "Ημερομηνία"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.event"
+msgstr "Συμβάν"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.endpoint"
+msgstr "Τελικό σημείο"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.result"
+msgstr "Αποτέλεσμα"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.attempt"
+msgstr "Απόπειρα"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.test"
+msgstr "δοκιμή"

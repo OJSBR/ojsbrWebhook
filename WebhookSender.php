@@ -49,13 +49,19 @@ class WebhookSender
      *
      * @return array<string, string>
      */
-    public static function headers(string $secret, string $event, string $body, string $userAgent): array
+    public static function headers(string $secret, string $event, string $body, string $userAgent, string $deliveryId = '', int $attempt = 1): array
     {
         $headers = [
             'Content-Type' => 'application/json',
             'User-Agent' => $userAgent,
             'X-OJSBR-Webhook-Event' => $event,
+            'X-OJSBR-Webhook-Timestamp' => (string) time(),
+            'X-OJSBR-Webhook-Attempt' => (string) $attempt,
         ];
+        if ($deliveryId !== '') {
+            // The "id" of the body: the same in every retry, so a receiver can drop repetitions.
+            $headers['X-OJSBR-Webhook-Delivery'] = $deliveryId;
+        }
         if ($secret !== '') {
             $headers['X-OJSBR-Webhook-Signature'] = 'sha256=' . hash_hmac('sha256', $body, $secret);
         }
@@ -95,7 +101,7 @@ class WebhookSender
      *
      * @return array{ok: bool, statusCode: int, error: string}
      */
-    public static function send(string $url, string $secret, string $event, string $body, string $userAgent): array
+    public static function send(string $url, string $secret, string $event, string $body, string $userAgent, string $deliveryId = '', int $attempt = 1): array
     {
         if (!self::isAllowedUrl($url)) {
             return ['ok' => false, 'statusCode' => 0, 'error' => 'Only http and https endpoints are accepted.'];
@@ -103,7 +109,7 @@ class WebhookSender
 
         try {
             $response = self::httpClient()->request('POST', trim($url), [
-                'headers' => self::headers($secret, $event, $body, $userAgent),
+                'headers' => self::headers($secret, $event, $body, $userAgent, $deliveryId, $attempt),
                 'body' => $body,
                 'allow_redirects' => false,
                 'connect_timeout' => 5,

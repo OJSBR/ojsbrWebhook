@@ -12,13 +12,13 @@ msgid "plugins.generic.ojsbrWebhook.displayName"
 msgstr "OJSBR-webhook"
 
 msgid "plugins.generic.ojsbrWebhook.description"
-msgstr "Verstuurt webhooks wanneer een inzending wordt aangemaakt of wanneer een artikel daadwerkelijk wordt gepubliceerd."
+msgstr "Verstuurt webhooks bij gebeurtenissen rond inzendingen, reviews, redactionele beslissingen, publicaties en nummers."
 
 msgid "plugins.generic.ojsbrWebhook.settings.webhookUrl"
 msgstr "Webhook-URL"
 
 msgid "plugins.generic.ojsbrWebhook.settings.webhookUrl.description"
-msgstr "Voer de URL in die inzendings- en publicatiegebeurtenissen ontvangt."
+msgstr "De URL die de gebeurtenissen ontvangt: een http- of https-adres."
 
 msgid "plugins.generic.ojsbrWebhook.settings.webhookSecret"
 msgstr "Webhook-geheim"
@@ -27,10 +27,10 @@ msgid "plugins.generic.ojsbrWebhook.settings.webhookSecret.description"
 msgstr "Optioneel geheim om de payload te ondertekenen met HMAC SHA-256."
 
 msgid "plugins.generic.ojsbrWebhook.settings.endpoints.description"
-msgstr "Registreer een of meer eindpunten en kies welke gebeurtenissen elk eindpunt ontvangt."
+msgstr "Registreer een of meer eindpunten en kies welke gebeurtenissen elk eindpunt ontvangt. Een inactief eindpunt blijft bewaard, maar ontvangt niets. Artikelen die in toekomstige nummers zijn ingepland, activeren “Artikel gepubliceerd” pas wanneer het nummer wordt gepubliceerd."
 
 msgid "plugins.generic.ojsbrWebhook.event.submissionCreated"
-msgstr "Nieuwe inzending"
+msgstr "Inzending gestart"
 
 msgid "plugins.generic.ojsbrWebhook.event.publicationCreated"
 msgstr "Artikel gepubliceerd"
@@ -70,3 +70,117 @@ msgstr "Test verzonden. HTTP {$status}"
 
 msgid "plugins.generic.ojsbrWebhook.settings.testFailedStatus"
 msgstr "Test mislukt. HTTP {$status} {$error}"
+
+msgid "plugins.generic.ojsbrWebhook.event.submissionSubmitted"
+msgstr "Inzending voltooid door de auteur"
+
+msgid "plugins.generic.ojsbrWebhook.event.submissionStatusChanged"
+msgstr "Status van de inzending gewijzigd"
+
+msgid "plugins.generic.ojsbrWebhook.event.submissionDeleted"
+msgstr "Inzending verwijderd"
+
+msgid "plugins.generic.ojsbrWebhook.event.submissionFileUploaded"
+msgstr "Bestand geüpload"
+
+msgid "plugins.generic.ojsbrWebhook.event.decisionRecorded"
+msgstr "Redactionele beslissing vastgelegd"
+
+msgid "plugins.generic.ojsbrWebhook.event.decisionRecommended"
+msgstr "Redactionele aanbeveling gedaan"
+
+msgid "plugins.generic.ojsbrWebhook.event.participantAssigned"
+msgstr "Deelnemer toegewezen"
+
+msgid "plugins.generic.ojsbrWebhook.event.participantRemoved"
+msgstr "Deelnemer verwijderd"
+
+msgid "plugins.generic.ojsbrWebhook.event.reviewAssigned"
+msgstr "Reviewer toegewezen"
+
+msgid "plugins.generic.ojsbrWebhook.event.reviewAccepted"
+msgstr "Reviewverzoek geaccepteerd"
+
+msgid "plugins.generic.ojsbrWebhook.event.reviewDeclined"
+msgstr "Reviewverzoek afgewezen"
+
+msgid "plugins.generic.ojsbrWebhook.event.reviewSubmitted"
+msgstr "Review ingediend"
+
+msgid "plugins.generic.ojsbrWebhook.event.reviewCancelled"
+msgstr "Toewijzing van reviewer ingetrokken"
+
+msgid "plugins.generic.ojsbrWebhook.event.reviewReinstated"
+msgstr "Reviewer hersteld"
+
+msgid "plugins.generic.ojsbrWebhook.event.reviewConfirmed"
+msgstr "Review bevestigd door de redacteur"
+
+msgid "plugins.generic.ojsbrWebhook.event.publicationUnpublished"
+msgstr "Publicatie van artikel ingetrokken"
+
+msgid "plugins.generic.ojsbrWebhook.event.publicationVersionCreated"
+msgstr "Nieuwe versie aangemaakt"
+
+msgid "plugins.generic.ojsbrWebhook.event.issuePublished"
+msgstr "Nummer gepubliceerd"
+
+msgid "plugins.generic.ojsbrWebhook.event.issueUnpublished"
+msgstr "Publicatie van nummer ingetrokken"
+
+msgid "plugins.generic.ojsbrWebhook.event.all"
+msgstr "Alle gebeurtenissen, inclusief die in toekomstige versies worden toegevoegd"
+
+msgid "plugins.generic.ojsbrWebhook.group.submission"
+msgstr "Inzending"
+
+msgid "plugins.generic.ojsbrWebhook.group.editorial"
+msgstr "Redactionele workflow"
+
+msgid "plugins.generic.ojsbrWebhook.group.review"
+msgstr "Review"
+
+msgid "plugins.generic.ojsbrWebhook.group.publication"
+msgstr "Publicatie"
+
+msgid "plugins.generic.ojsbrWebhook.group.issue"
+msgstr "Nummers"
+
+msgid "plugins.generic.ojsbrWebhook.settings.events"
+msgstr "Gebeurtenissen"
+
+msgid "plugins.generic.ojsbrWebhook.settings.active"
+msgstr "Actief"
+
+msgid "plugins.generic.ojsbrWebhook.settings.testEvent"
+msgstr "Te testen gebeurtenis"
+
+msgid "plugins.generic.ojsbrWebhook.settings.missingEvents"
+msgstr "Selecteer minstens één gebeurtenis voor elk eindpunt met een URL."
+
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries"
+msgstr "Recente afleveringen"
+
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.description"
+msgstr "De laatste afleverpogingen van dit tijdschrift, inclusief tests. Een mislukte aflevering wordt automatisch nog een paar keer geprobeerd."
+
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.empty"
+msgstr "Nog geen afleveringen."
+
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.date"
+msgstr "Datum"
+
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.event"
+msgstr "Gebeurtenis"
+
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.endpoint"
+msgstr "Eindpunt"
+
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.result"
+msgstr "Resultaat"
+
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.attempt"
+msgstr "Poging"
+
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.test"
+msgstr "test"

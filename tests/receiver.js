@@ -57,6 +57,8 @@ const server = http.createServer((request, response) => {
 			url: request.url,
 			event: request.headers['x-ojsbr-webhook-event'] || null,
 			signature: request.headers['x-ojsbr-webhook-signature'] || null,
+			delivery: request.headers['x-ojsbr-webhook-delivery'] || null,
+			attempt: request.headers['x-ojsbr-webhook-attempt'] || null,
 			contentType: request.headers['content-type'] || null,
 			body: body,
 		});

@@ -8,7 +8,8 @@
  *
  * @class OjsbrWebhookSettingsForm
  *
- * @brief The webhook endpoints of a journal: URL, secret and events of each one.
+ * @brief The webhook endpoints of a journal: URL, secret, events and state of each
+ *        one, and the latest deliveries.
  */
 
 namespace APP\plugins\generic\ojsbrWebhook;
@@ -39,6 +40,13 @@ class OjsbrWebhookSettingsForm extends Form
             'plugins.generic.ojsbrWebhook.settings.invalidUrl',
             [self::class, 'allUrlsAllowed']
         ));
+        $this->addCheck(new FormValidatorCustom(
+            $this,
+            'endpointUrl',
+            FormValidatorCustom::FORM_VALIDATOR_OPTIONAL_VALUE,
+            'plugins.generic.ojsbrWebhook.settings.missingEvents',
+            fn ($urls) => self::everyUrlHasEvents((array) $urls, (array) $this->getData('endpointEvents'))
+        ));
     }
 
     /**
@@ -48,6 +56,21 @@ class OjsbrWebhookSettingsForm extends Form
     {
         foreach ((array) $urls as $url) {
             if (trim((string) $url) !== '' && !WebhookSender::isAllowedUrl((string) $url)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * Whether every row with a URL has an event: such a row would otherwise be dropped
+     * without a word.
+     */
+    public static function everyUrlHasEvents(array $urls, array $events): bool
+    {
+        foreach ($urls as $row => $url) {
+            if (trim((string) $url) !== '' && !WebhookEvents::normalize((array) ($events[$row] ?? []))) {
                 return false;
             }
         }
@@ -69,32 +92,44 @@ class OjsbrWebhookSettingsForm extends Form
      */
     public function readInputData()
     {
-        $this->readUserVars(['endpointUrl', 'endpointSecret', 'endpointSubmission', 'endpointPublication']);
-        $this->setData('endpoints', $this->endpointsFromInput());
+        $this->readUserVars(['endpointUrl', 'endpointSecret', 'endpointEvents', 'endpointActive']);
+        // Shown again as typed when the form is refused, rows without events included.
+        $this->setData('endpoints', $this->rowsFromInput());
+    }
+
+    /**
+     * The submitted rows that have a URL.
+     *
+     * @return array<int, array{url: string, secret: string, events: string[], active: bool}>
+     */
+    public function rowsFromInput(): array
+    {
+        $secrets = (array) $this->getData('endpointSecret');
+        $events = (array) $this->getData('endpointEvents');
+        $active = (array) $this->getData('endpointActive');
+        $rows = [];
+        foreach ((array) $this->getData('endpointUrl') as $row => $url) {
+            if (trim((string) $url) !== '') {
+                $rows[] = [
+                    'url' => trim((string) $url),
+                    'secret' => trim((string) ($secrets[$row] ?? '')),
+                    'events' => WebhookEvents::normalize((array) ($events[$row] ?? [])),
+                    'active' => isset($active[$row]),
+                ];
+            }
+        }
+
+        return $rows;
     }
 
     /**
      * The endpoints of the submitted rows; a row without URL or without events is dropped.
      *
-     * @return array<int, array{url: string, secret: string, events: string[]}>
+     * @return array<int, array{url: string, secret: string, events: string[], active: bool}>
      */
     public function endpointsFromInput(): array
     {
-        $secrets = (array) $this->getData('endpointSecret');
-        $submission = (array) $this->getData('endpointSubmission');
-        $publication = (array) $this->getData('endpointPublication');
-        $endpoints = [];
-        foreach ((array) $this->getData('endpointUrl') as $row => $url) {
-            $events = array_keys(array_filter([
-                OjsbrWebhookPlugin::EVENT_SUBMISSION_CREATED => isset($submission[$row]),
-                OjsbrWebhookPlugin::EVENT_PUBLICATION_CREATED => isset($publication[$row]),
-            ]));
-            if (trim((string) $url) !== '' && $events) {
-                $endpoints[] = ['url' => trim((string) $url), 'secret' => trim((string) ($secrets[$row] ?? '')), 'events' => $events];
-            }
-        }
-
-        return $endpoints;
+        return array_values(array_filter($this->rowsFromInput(), fn (array $row) => (bool) $row['events']));
     }
 
     /**
@@ -104,13 +139,25 @@ class OjsbrWebhookSettingsForm extends Form
      */
     public function fetch($request, $template = null, $display = false)
     {
+        $groups = [];
+        $labels = [];
+        foreach (WebhookEvents::GROUPS as $groupKey => $events) {
+            foreach ($events as $event => $labelKey) {
+                $labels[$event] = __($labelKey);
+            }
+            $groups[] = ['label' => __($groupKey), 'events' => array_intersect_key($labels, $events)];
+        }
+
         $templateMgr = TemplateManager::getManager($request);
         $templateMgr->assign([
             'pluginName' => $this->plugin->getName(),
-            // A blank row to fill in, after the saved endpoints.
-            'endpointRows' => array_merge((array) $this->getData('endpoints'), [['url' => '', 'secret' => '', 'events' => OjsbrWebhookPlugin::EVENTS]]),
-            'eventSubmissionCreated' => OjsbrWebhookPlugin::EVENT_SUBMISSION_CREATED,
-            'eventPublicationCreated' => OjsbrWebhookPlugin::EVENT_PUBLICATION_CREATED,
+            // A blank row to fill in, after the saved endpoints. A new endpoint starts with
+            // the event most integrations want: the submission that reached the journal.
+            'endpointRows' => array_merge((array) $this->getData('endpoints'), [['url' => '', 'secret' => '', 'events' => [WebhookEvents::SUBMISSION_SUBMITTED, WebhookEvents::PUBLICATION_CREATED], 'active' => true]]),
+            'eventGroups' => $groups,
+            'eventLabels' => $labels,
+            'eventAll' => WebhookEvents::ALL,
+            'deliveries' => $this->contextId ? DeliveryLog::entries($this->contextId) : [],
             'settingsScriptUrl' => $request->getBaseUrl() . '/' . $this->plugin->getPluginPath() . '/js/settings.js',
         ]);
 

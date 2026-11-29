@@ -14,7 +14,7 @@ msgstr "OJSBR Webhook"
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.description"
-msgstr "აგზავნის webhook-ებს, როცა იქმნება წარდგინება ან სტატია რეალურად ქვეყნდება."
+msgstr "აგზავნის webhook-ებს წარდგენის, რეცენზირების, სარედაქციო გადაწყვეტილების, გამოქვეყნებისა და ნომრების მოვლენებზე."
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.settings.webhookUrl"
@@ -22,7 +22,7 @@ msgstr "Webhook-ის URL"
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.settings.webhookUrl.description"
-msgstr "შეიყვანეთ URL, რომელიც მიიღებს წარდგინებისა და გამოქვეყნების მოვლენებს."
+msgstr "URL, რომელიც იღებს მოვლენებს: http ან https მისამართი."
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.settings.webhookSecret"
@@ -34,11 +34,11 @@ msgstr "არჩევითი საიდუმლო მონაცემ�
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.settings.endpoints.description"
-msgstr "დაარეგისტრირეთ ერთი ან რამდენიმე ბოლოწერტილი და აირჩიეთ, რომელი მოვლენები მიიღოს თითოეულმა."
+msgstr "დაარეგისტრირეთ ერთი ან მეტი ბოლოწერტილი და აირჩიეთ მოვლენები, რომლებსაც თითოეული მიიღებს. არააქტიური ბოლოწერტილი შენახულია, მაგრამ არაფერს იღებს. მომავალ ნომრებში დაგეგმილი სტატიები „სტატია გამოქვეყნდა“ მოვლენას მხოლოდ ნომრის გამოქვეყნებისას იწვევს."
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.event.submissionCreated"
-msgstr "ახალი წარდგინება"
+msgstr "წარდგენა დაიწყო"
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.event.publicationCreated"
@@ -91,3 +91,155 @@ msgstr "ტესტი წარმატებით გაიგზავნ�
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.settings.testFailedStatus"
 msgstr "ტესტი ვერ შესრულდა. HTTP {$status} {$error}"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.submissionSubmitted"
+msgstr "წარდგენა ავტორმა დაასრულა"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.submissionStatusChanged"
+msgstr "წარდგენის სტატუსი შეიცვალა"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.submissionDeleted"
+msgstr "წარდგენა წაიშალა"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.submissionFileUploaded"
+msgstr "ფაილი აიტვირთა"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.decisionRecorded"
+msgstr "სარედაქციო გადაწყვეტილება დარეგისტრირდა"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.decisionRecommended"
+msgstr "სარედაქციო რეკომენდაცია გაიცა"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.participantAssigned"
+msgstr "მონაწილე დაინიშნა"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.participantRemoved"
+msgstr "მონაწილე მოიხსნა"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewAssigned"
+msgstr "რეცენზენტი დაინიშნა"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewAccepted"
+msgstr "რეცენზირების მოთხოვნა მიღებულია"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewDeclined"
+msgstr "რეცენზირების მოთხოვნა უარყოფილია"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewSubmitted"
+msgstr "რეცენზია გაიგზავნა"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewCancelled"
+msgstr "რეცენზენტის დანიშვნა გაუქმდა"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewReinstated"
+msgstr "რეცენზენტი აღდგა"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewConfirmed"
+msgstr "რეცენზია რედაქტორმა დაადასტურა"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.publicationUnpublished"
+msgstr "სტატიის გამოქვეყნება გაუქმდა"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.publicationVersionCreated"
+msgstr "შეიქმნა ახალი ვერსია"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.issuePublished"
+msgstr "ნომერი გამოქვეყნდა"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.issueUnpublished"
+msgstr "ნომრის გამოქვეყნება გაუქმდა"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.all"
+msgstr "ყველა მოვლენა, მომავალ ვერსიებში დამატებულების ჩათვლით"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.group.submission"
+msgstr "წარდგენა"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.group.editorial"
+msgstr "სარედაქციო სამუშაო პროცესი"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.group.review"
+msgstr "რეცენზირება"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.group.publication"
+msgstr "გამოქვეყნება"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.group.issue"
+msgstr "ნომრები"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.events"
+msgstr "მოვლენები"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.active"
+msgstr "აქტიური"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.testEvent"
+msgstr "შესამოწმებელი მოვლენა"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.missingEvents"
+msgstr "აირჩიეთ მინიმუმ ერთი მოვლენა თითოეული ბოლოწერტილისთვის, რომელსაც აქვს URL."
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries"
+msgstr "ბოლო მიწოდებები"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.description"
+msgstr "ამ ჟურნალის ბოლო მიწოდების მცდელობები, ტესტების ჩათვლით. წარუმატებელი მიწოდება ავტომატურად რამდენჯერმე მეორდება."
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.empty"
+msgstr "მიწოდებები ჯერ არ არის."
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.date"
+msgstr "თარიღი"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.event"
+msgstr "მოვლენა"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.endpoint"
+msgstr "ბოლოწერტილი"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.result"
+msgstr "შედეგი"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.attempt"
+msgstr "მცდელობა"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.test"
+msgstr "ტესტი"
