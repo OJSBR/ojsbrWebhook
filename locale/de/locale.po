@@ -12,13 +12,13 @@ msgid "plugins.generic.ojsbrWebhook.displayName"
 msgstr "OJSBR Webhook"
 
 msgid "plugins.generic.ojsbrWebhook.description"
-msgstr "Sendet Webhooks, wenn eine Einreichung erstellt oder ein Artikel tatsächlich veröffentlicht wird."
+msgstr "Sendet Webhooks bei Ereignissen zu Einreichungen, Begutachtung, redaktionellen Entscheidungen, Veröffentlichungen und Ausgaben."
 
 msgid "plugins.generic.ojsbrWebhook.settings.webhookUrl"
 msgstr "Webhook-URL"
 
 msgid "plugins.generic.ojsbrWebhook.settings.webhookUrl.description"
-msgstr "Geben Sie die URL ein, die die Einreichungs- und Veröffentlichungsereignisse empfängt."
+msgstr "Die URL, die die Ereignisse empfängt: eine http- oder https-Adresse."
 
 msgid "plugins.generic.ojsbrWebhook.settings.webhookSecret"
 msgstr "Webhook-Secret"
@@ -27,10 +27,10 @@ msgid "plugins.generic.ojsbrWebhook.settings.webhookSecret.description"
 msgstr "Optionales Secret zum Signieren der Nutzlast mit HMAC SHA-256."
 
 msgid "plugins.generic.ojsbrWebhook.settings.endpoints.description"
-msgstr "Registrieren Sie einen oder mehrere Endpunkte und wählen Sie aus, welche Ereignisse jeder Endpunkt empfangen soll. Für zukünftige Ausgaben geplante Artikel lösen den Webhook erst aus, wenn die Ausgabe veröffentlicht wird. Zeilen ohne URL oder ohne ausgewähltes Ereignis werden ignoriert."
+msgstr "Registrieren Sie einen oder mehrere Endpunkte und wählen Sie die Ereignisse aus, die jeder Endpunkt empfängt. Ein inaktiver Endpunkt bleibt erhalten, empfängt aber nichts. Für zukünftige Ausgaben geplante Artikel lösen „Artikel veröffentlicht“ erst aus, wenn die Ausgabe veröffentlicht wird."
 
 msgid "plugins.generic.ojsbrWebhook.event.submissionCreated"
-msgstr "Neue Einreichung"
+msgstr "Einreichung begonnen"
 
 msgid "plugins.generic.ojsbrWebhook.event.publicationCreated"
 msgstr "Artikel veröffentlicht"
@@ -70,3 +70,117 @@ msgstr "Test erfolgreich gesendet. HTTP {$status}"
 
 msgid "plugins.generic.ojsbrWebhook.settings.testFailedStatus"
 msgstr "Test fehlgeschlagen. HTTP {$status} {$error}"
+
+msgid "plugins.generic.ojsbrWebhook.event.submissionSubmitted"
+msgstr "Einreichung durch Autor/in abgeschlossen"
+
+msgid "plugins.generic.ojsbrWebhook.event.submissionStatusChanged"
+msgstr "Status der Einreichung geändert"
+
+msgid "plugins.generic.ojsbrWebhook.event.submissionDeleted"
+msgstr "Einreichung gelöscht"
+
+msgid "plugins.generic.ojsbrWebhook.event.submissionFileUploaded"
+msgstr "Datei hochgeladen"
+
+msgid "plugins.generic.ojsbrWebhook.event.decisionRecorded"
+msgstr "Redaktionelle Entscheidung erfasst"
+
+msgid "plugins.generic.ojsbrWebhook.event.decisionRecommended"
+msgstr "Redaktionelle Empfehlung abgegeben"
+
+msgid "plugins.generic.ojsbrWebhook.event.participantAssigned"
+msgstr "Beteiligte/r zugewiesen"
+
+msgid "plugins.generic.ojsbrWebhook.event.participantRemoved"
+msgstr "Beteiligte/r entfernt"
+
+msgid "plugins.generic.ojsbrWebhook.event.reviewAssigned"
+msgstr "Gutachter/in zugewiesen"
+
+msgid "plugins.generic.ojsbrWebhook.event.reviewAccepted"
+msgstr "Gutachtenanfrage angenommen"
+
+msgid "plugins.generic.ojsbrWebhook.event.reviewDeclined"
+msgstr "Gutachtenanfrage abgelehnt"
+
+msgid "plugins.generic.ojsbrWebhook.event.reviewSubmitted"
+msgstr "Gutachten eingereicht"
+
+msgid "plugins.generic.ojsbrWebhook.event.reviewCancelled"
+msgstr "Zuweisung von Gutachter/in aufgehoben"
+
+msgid "plugins.generic.ojsbrWebhook.event.reviewReinstated"
+msgstr "Gutachter/in wieder eingesetzt"
+
+msgid "plugins.generic.ojsbrWebhook.event.reviewConfirmed"
+msgstr "Gutachten von der Redaktion bestätigt"
+
+msgid "plugins.generic.ojsbrWebhook.event.publicationUnpublished"
+msgstr "Veröffentlichung des Artikels zurückgenommen"
+
+msgid "plugins.generic.ojsbrWebhook.event.publicationVersionCreated"
+msgstr "Neue Version erstellt"
+
+msgid "plugins.generic.ojsbrWebhook.event.issuePublished"
+msgstr "Ausgabe veröffentlicht"
+
+msgid "plugins.generic.ojsbrWebhook.event.issueUnpublished"
+msgstr "Veröffentlichung der Ausgabe zurückgenommen"
+
+msgid "plugins.generic.ojsbrWebhook.event.all"
+msgstr "Alle Ereignisse, einschließlich der in zukünftigen Versionen hinzugefügten"
+
+msgid "plugins.generic.ojsbrWebhook.group.submission"
+msgstr "Einreichung"
+
+msgid "plugins.generic.ojsbrWebhook.group.editorial"
+msgstr "Redaktioneller Workflow"
+
+msgid "plugins.generic.ojsbrWebhook.group.review"
+msgstr "Begutachtung"
+
+msgid "plugins.generic.ojsbrWebhook.group.publication"
+msgstr "Veröffentlichung"
+
+msgid "plugins.generic.ojsbrWebhook.group.issue"
+msgstr "Ausgaben"
+
+msgid "plugins.generic.ojsbrWebhook.settings.events"
+msgstr "Ereignisse"
+
+msgid "plugins.generic.ojsbrWebhook.settings.active"
+msgstr "Aktiv"
+
+msgid "plugins.generic.ojsbrWebhook.settings.testEvent"
+msgstr "Zu testendes Ereignis"
+
+msgid "plugins.generic.ojsbrWebhook.settings.missingEvents"
+msgstr "Wählen Sie für jeden Endpunkt mit URL mindestens ein Ereignis aus."
+
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries"
+msgstr "Letzte Zustellungen"
+
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.description"
+msgstr "Die letzten Zustellversuche dieser Zeitschrift, einschließlich Tests. Eine fehlgeschlagene Zustellung wird automatisch einige Male wiederholt."
+
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.empty"
+msgstr "Noch keine Zustellungen."
+
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.date"
+msgstr "Datum"
+
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.event"
+msgstr "Ereignis"
+
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.endpoint"
+msgstr "Endpunkt"
+
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.result"
+msgstr "Ergebnis"
+
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.attempt"
+msgstr "Versuch"
+
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.test"
+msgstr "Test"

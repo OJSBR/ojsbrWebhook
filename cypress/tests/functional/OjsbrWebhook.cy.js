@@ -143,10 +143,21 @@ describe('OJSBR Webhook plugin', function() {
 		waitJQuery();
 		cy.get(form + ' #formErrors').should('contain', 'http');
 
+		// A URL without any event is refused too: it would otherwise be dropped without a word.
+		urlInputs().filter((index, input) => input.value.startsWith('file:')).invoke('val', endpoint);
+		urlInputs().filter((index, input) => input.value === endpoint).closest('.ojsbrWebhookEndpoint')
+			.find('input[name^="endpointEvents"]').uncheck({force: true});
+		cy.get(form + ' button[id^="submitFormButton"]').click();
+		waitJQuery();
+		cy.get(form + ' #formErrors').should('exist');
+		urlInputs().filter((index, input) => input.value === endpoint).closest('.ojsbrWebhookEndpoint')
+			.find('input[value="submission.submitted"]').check({force: true});
+		urlInputs().filter((index, input) => input.value === endpoint).invoke('val', 'file:///etc/passwd');
+
 		// The form comes back with the refused row, which gets a valid URL. The test button of
 		// the row answers with the HTTP status the endpoint gave (0: nothing listens).
 		urlInputs().filter((index, input) => input.value.startsWith('file:')).should('have.length', 1).invoke('val', endpoint);
-		urlInputs().filter((index, input) => input.value === endpoint).closest('tr').as('endpointRow');
+		urlInputs().filter((index, input) => input.value === endpoint).closest('.ojsbrWebhookEndpoint').as('endpointRow');
 		cy.get('@endpointRow').find('.ojsbrWebhookTestEndpoint').click();
 		cy.get('@endpointRow').find('.ojsbrWebhookTestResult').should('have.class', 'ojsbrWebhookTestError')
 			.invoke('text').should('match', /\b0\b/).and('not.contain', '##').and('not.contain', 'secret');
@@ -198,8 +209,9 @@ describe('OJSBR Webhook plugin', function() {
 
 		// The endpoint of the receiver, with a secret of its own.
 		urlInputs().last().invoke('val', receiver + '/hook');
-		urlInputs().filter((index, input) => input.value === receiver + '/hook').closest('tr').as('receiverRow');
+		urlInputs().filter((index, input) => input.value === receiver + '/hook').closest('.ojsbrWebhookEndpoint').as('receiverRow');
 		cy.get('@receiverRow').find('input[name^="endpointSecret"]').invoke('val', secret);
+		cy.get('@receiverRow').find('.ojsbrWebhookTestEventSelect').select('review.submitted');
 		cy.get('@receiverRow').find('.ojsbrWebhookTestEndpoint').click();
 
 		// The journal says the endpoint answered.
@@ -212,7 +224,13 @@ describe('OJSBR Webhook plugin', function() {
 			expect(events, 'nothing reached the receiver').to.not.be.empty;
 			const delivery = events[0];
 			expect(delivery.contentType, 'the delivery is json').to.contain('application/json');
-			expect(delivery.event, 'the delivery names the event').to.match(/\S/);
+			expect(delivery.event, 'the delivery names the event that was chosen').to.eq('review.submitted');
+			const payload = JSON.parse(delivery.body);
+			expect(payload.payloadVersion, 'the payload has the version of its structure').to.eq(2);
+			expect(payload.test, 'the payload says it is a test').to.eq(true);
+			expect(payload.event).to.eq('review.submitted');
+			expect(delivery.delivery, 'the delivery header is the id of the payload').to.eq(payload.id);
+			expect(payload.context, 'the payload names the journal').to.have.property('path', contextPath);
 			expect(delivery.signature, 'the delivery is signed').to.match(/^sha256=[0-9a-f]{64}$/);
 			expect(JSON.parse(delivery.body), 'the body is the payload of an event').to.be.an('object');
 
@@ -231,6 +249,11 @@ describe('OJSBR Webhook plugin', function() {
 				expect(delivery.signature, 'the signature is the one the secret of the journal makes').to.eq(expected);
 			});
 		});
+
+		// The attempt is listed among the recent deliveries of the journal.
+		saveForm();
+		openPluginSettings(row, form);
+		cy.get(form + ' .ojsbrWebhookDeliveries tbody tr').first().should('contain', '127.0.0.1').and('contain', '200');
 	});
 
 	// Puts the endpoints of the journal back as they were, also when a test failed.
@@ -241,7 +264,7 @@ describe('OJSBR Webhook plugin', function() {
 		login(adminUser, adminPassword);
 		openPluginsTab();
 		openPluginSettings(row, form);
-		cy.get(form + ' tr.ojsbrWebhookEndpoint').then(($rows) => {
+		cy.get(form + ' .ojsbrWebhookEndpoint').then(($rows) => {
 			$rows.toArray().forEach((tr) => {
 				const url = tr.querySelector('input[name^="endpointUrl"]');
 				if (!originalEndpoints.includes(url.value)) {

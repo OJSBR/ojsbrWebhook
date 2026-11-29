@@ -14,7 +14,7 @@ msgstr "OJSBR Webhook"
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.description"
-msgstr "Отправляет вебхуки, когда создаётся подача или когда статья действительно публикуется."
+msgstr "Отправляет вебхуки при событиях, связанных с материалами, рецензированием, редакционными решениями, публикацией и выпусками."
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.settings.webhookUrl"
@@ -22,7 +22,7 @@ msgstr "URL вебхука"
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.settings.webhookUrl.description"
-msgstr "Укажите URL, который будет получать события подачи и публикации."
+msgstr "URL, на который отправляются события: адрес http или https."
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.settings.webhookSecret"
@@ -34,11 +34,11 @@ msgstr "Необязательный секрет для подписи данн
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.settings.endpoints.description"
-msgstr "Зарегистрируйте одну или несколько конечных точек и выберите, какие события получает каждая."
+msgstr "Зарегистрируйте одну или несколько конечных точек и выберите события, которые получает каждая из них. Неактивная конечная точка сохраняется, но ничего не получает. Статьи, запланированные в будущих выпусках, вызывают событие «Статья опубликована» только после публикации выпуска."
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.event.submissionCreated"
-msgstr "Новая подача"
+msgstr "Отправка материала начата"
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.event.publicationCreated"
@@ -91,3 +91,155 @@ msgstr "Тест успешно отправлен. HTTP {$status}"
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.settings.testFailedStatus"
 msgstr "Тест не пройден. HTTP {$status} {$error}"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.submissionSubmitted"
+msgstr "Отправка материала завершена автором"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.submissionStatusChanged"
+msgstr "Статус материала изменен"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.submissionDeleted"
+msgstr "Материал удален"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.submissionFileUploaded"
+msgstr "Файл загружен"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.decisionRecorded"
+msgstr "Редакционное решение зарегистрировано"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.decisionRecommended"
+msgstr "Редакционная рекомендация дана"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.participantAssigned"
+msgstr "Участник назначен"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.participantRemoved"
+msgstr "Участник удален"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewAssigned"
+msgstr "Рецензент назначен"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewAccepted"
+msgstr "Запрос на рецензирование принят"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewDeclined"
+msgstr "Запрос на рецензирование отклонен"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewSubmitted"
+msgstr "Рецензия отправлена"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewCancelled"
+msgstr "Назначение рецензента отменено"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewReinstated"
+msgstr "Рецензент восстановлен"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewConfirmed"
+msgstr "Рецензия подтверждена редактором"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.publicationUnpublished"
+msgstr "Публикация статьи отменена"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.publicationVersionCreated"
+msgstr "Создана новая версия"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.issuePublished"
+msgstr "Выпуск опубликован"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.issueUnpublished"
+msgstr "Публикация выпуска отменена"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.all"
+msgstr "Все события, включая добавленные в будущих версиях"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.group.submission"
+msgstr "Материал"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.group.editorial"
+msgstr "Редакционный процесс"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.group.review"
+msgstr "Рецензирование"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.group.publication"
+msgstr "Публикация"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.group.issue"
+msgstr "Выпуски"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.events"
+msgstr "События"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.active"
+msgstr "Активна"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.testEvent"
+msgstr "Событие для проверки"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.missingEvents"
+msgstr "Выберите хотя бы одно событие для каждой конечной точки, у которой указан URL."
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries"
+msgstr "Последние доставки"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.description"
+msgstr "Последние попытки доставки этого журнала, включая тестовые. Неудачная доставка автоматически повторяется несколько раз."
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.empty"
+msgstr "Доставок пока нет."
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.date"
+msgstr "Дата"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.event"
+msgstr "Событие"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.endpoint"
+msgstr "Конечная точка"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.result"
+msgstr "Результат"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.attempt"
+msgstr "Попытка"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.test"
+msgstr "тест"

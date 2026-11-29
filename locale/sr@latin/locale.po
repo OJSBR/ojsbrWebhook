@@ -14,7 +14,7 @@ msgstr "OJSBR Webhook"
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.description"
-msgstr "Šalje webhook-ove kada se kreira prilog ili kada se članak zaista objavi."
+msgstr "Šalje webhookove pri događajima vezanim za prijave, recenziranje, uredničke odluke, objavljivanje i brojeve."
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.settings.webhookUrl"
@@ -22,7 +22,7 @@ msgstr "URL webhook-a"
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.settings.webhookUrl.description"
-msgstr "Unesite URL koji će primati događaje priloga i objave."
+msgstr "URL koji prima događaje: http ili https adresa."
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.settings.webhookSecret"
@@ -34,11 +34,11 @@ msgstr "Opciona tajna za potpisivanje sadržaja pomoću HMAC SHA-256."
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.settings.endpoints.description"
-msgstr "Registrujte jednu ili više krajnjih tačaka i izaberite koje događaje svaka prima."
+msgstr "Registrujte jednu ili više krajnjih tačaka i izaberite događaje koje svaka od njih prima. Neaktivna krajnja tačka se čuva, ali ne prima ništa. Članci zakazani u budućim brojevima pokreću „Članak objavljen“ tek kada broj bude objavljen."
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.event.submissionCreated"
-msgstr "Novi prilog"
+msgstr "Prijava započeta"
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.event.publicationCreated"
@@ -91,3 +91,155 @@ msgstr "Test je uspešno poslat. HTTP {$status}"
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.settings.testFailedStatus"
 msgstr "Test nije uspeo. HTTP {$status} {$error}"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.submissionSubmitted"
+msgstr "Autor je završio prijavu"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.submissionStatusChanged"
+msgstr "Status prijave promenjen"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.submissionDeleted"
+msgstr "Prijava obrisana"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.submissionFileUploaded"
+msgstr "Datoteka otpremljena"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.decisionRecorded"
+msgstr "Urednička odluka evidentirana"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.decisionRecommended"
+msgstr "Urednička preporuka data"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.participantAssigned"
+msgstr "Učesnik dodeljen"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.participantRemoved"
+msgstr "Učesnik uklonjen"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewAssigned"
+msgstr "Recenzent dodeljen"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewAccepted"
+msgstr "Zahtev za recenziju prihvaćen"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewDeclined"
+msgstr "Zahtev za recenziju odbijen"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewSubmitted"
+msgstr "Recenzija poslata"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewCancelled"
+msgstr "Dodela recenzenta poništena"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewReinstated"
+msgstr "Recenzent vraćen"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewConfirmed"
+msgstr "Recenziju potvrdio urednik"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.publicationUnpublished"
+msgstr "Objavljivanje članka povučeno"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.publicationVersionCreated"
+msgstr "Nova verzija kreirana"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.issuePublished"
+msgstr "Broj objavljen"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.issueUnpublished"
+msgstr "Objavljivanje broja povučeno"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.all"
+msgstr "Svi događaji, uključujući i one koji budu dodati u budućim verzijama"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.group.submission"
+msgstr "Prijava"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.group.editorial"
+msgstr "Urednički tok rada"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.group.review"
+msgstr "Recenziranje"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.group.publication"
+msgstr "Objavljivanje"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.group.issue"
+msgstr "Brojevi"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.events"
+msgstr "Događaji"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.active"
+msgstr "Aktivna"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.testEvent"
+msgstr "Događaj za testiranje"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.missingEvents"
+msgstr "Izaberite bar jedan događaj za svaku krajnju tačku koja ima URL."
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries"
+msgstr "Nedavne isporuke"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.description"
+msgstr "Poslednji pokušaji isporuke ovog časopisa, uključujući testove. Neuspela isporuka se automatski ponavlja nekoliko puta."
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.empty"
+msgstr "Još nema isporuka."
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.date"
+msgstr "Datum"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.event"
+msgstr "Događaj"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.endpoint"
+msgstr "Krajnja tačka"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.result"
+msgstr "Rezultat"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.attempt"
+msgstr "Pokušaj"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.test"
+msgstr "test"

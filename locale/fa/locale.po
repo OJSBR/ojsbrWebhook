@@ -14,7 +14,7 @@ msgstr "وب‌هوک OJSBR"
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.description"
-msgstr "هنگام ایجاد ارسال یا انتشار واقعی یک مقاله، وب‌هوک می‌فرستد."
+msgstr "در رویدادهای مربوط به مقالات ارسالی، داوری، تصمیم‌های سردبیری، انتشار و شماره‌ها webhook ارسال می‌کند."
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.settings.webhookUrl"
@@ -22,7 +22,7 @@ msgstr "نشانی وب‌هوک"
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.settings.webhookUrl.description"
-msgstr "نشانی‌ای را وارد کنید که رویدادهای ارسال و انتشار را دریافت خواهد کرد."
+msgstr "نشانی URL که رویدادها را دریافت می‌کند: یک نشانی http یا https."
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.settings.webhookSecret"
@@ -34,11 +34,11 @@ msgstr "کلید محرمانهٔ اختیاری برای امضای بار با
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.settings.endpoints.description"
-msgstr "یک یا چند نقطهٔ پایانی ثبت کنید و انتخاب کنید هر یک کدام رویدادها را دریافت کند."
+msgstr "یک یا چند نقطهٔ پایانی ثبت کنید و رویدادهایی را که هر کدام دریافت می‌کند انتخاب کنید. نقطهٔ پایانی غیرفعال نگه داشته می‌شود، اما چیزی دریافت نمی‌کند. مقاله‌هایی که در شماره‌های آینده زمان‌بندی شده‌اند، «مقاله منتشر شد» را فقط هنگام انتشار شماره فعال می‌کنند."
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.event.submissionCreated"
-msgstr "ارسال جدید"
+msgstr "ارسال مقاله آغاز شد"
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.event.publicationCreated"
@@ -91,3 +91,155 @@ msgstr "آزمون با موفقیت ارسال شد. HTTP {$status}"
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.settings.testFailedStatus"
 msgstr "آزمون ناموفق بود. HTTP {$status} {$error}"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.submissionSubmitted"
+msgstr "ارسال مقاله توسط نویسنده تکمیل شد"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.submissionStatusChanged"
+msgstr "وضعیت مقالهٔ ارسالی تغییر کرد"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.submissionDeleted"
+msgstr "مقالهٔ ارسالی حذف شد"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.submissionFileUploaded"
+msgstr "فایل بارگذاری شد"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.decisionRecorded"
+msgstr "تصمیم سردبیری ثبت شد"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.decisionRecommended"
+msgstr "توصیهٔ سردبیری ارائه شد"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.participantAssigned"
+msgstr "مشارکت‌کننده تعیین شد"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.participantRemoved"
+msgstr "مشارکت‌کننده حذف شد"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewAssigned"
+msgstr "داور تعیین شد"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewAccepted"
+msgstr "درخواست داوری پذیرفته شد"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewDeclined"
+msgstr "درخواست داوری رد شد"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewSubmitted"
+msgstr "داوری ارسال شد"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewCancelled"
+msgstr "تعیین داور لغو شد"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewReinstated"
+msgstr "داور دوباره فعال شد"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewConfirmed"
+msgstr "داوری توسط سردبیر تأیید شد"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.publicationUnpublished"
+msgstr "انتشار مقاله لغو شد"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.publicationVersionCreated"
+msgstr "نسخهٔ جدید ایجاد شد"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.issuePublished"
+msgstr "شماره منتشر شد"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.issueUnpublished"
+msgstr "انتشار شماره لغو شد"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.all"
+msgstr "همهٔ رویدادها، از جمله رویدادهایی که در نسخه‌های آینده افزوده می‌شوند"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.group.submission"
+msgstr "ارسال مقاله"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.group.editorial"
+msgstr "گردش کار سردبیری"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.group.review"
+msgstr "داوری"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.group.publication"
+msgstr "انتشار"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.group.issue"
+msgstr "شماره‌ها"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.events"
+msgstr "رویدادها"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.active"
+msgstr "فعال"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.testEvent"
+msgstr "رویداد برای آزمایش"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.missingEvents"
+msgstr "برای هر نقطهٔ پایانی که URL دارد، دست‌کم یک رویداد انتخاب کنید."
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries"
+msgstr "تحویل‌های اخیر"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.description"
+msgstr "آخرین تلاش‌های تحویل این نشریه، از جمله آزمایش‌ها. تحویل ناموفق به‌طور خودکار چند بار دیگر تکرار می‌شود."
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.empty"
+msgstr "هنوز تحویلی انجام نشده است."
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.date"
+msgstr "تاریخ"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.event"
+msgstr "رویداد"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.endpoint"
+msgstr "نقطهٔ پایانی"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.result"
+msgstr "نتیجه"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.attempt"
+msgstr "تلاش"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.test"
+msgstr "آزمایش"

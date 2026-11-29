@@ -14,7 +14,7 @@ msgstr "OJSBR Webhook"
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.description"
-msgstr "Ուղարկում է webhook-ներ, երբ ներկայացում է ստեղծվում կամ հոդվածն իրականում հրապարակվում է։"
+msgstr "Ուղարկում է webhook-ներ հայտերի, գրախոսման, խմբագրական որոշումների, հրապարակման և համարների իրադարձությունների ժամանակ։"
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.settings.webhookUrl"
@@ -22,7 +22,7 @@ msgstr "Webhook-ի URL"
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.settings.webhookUrl.description"
-msgstr "Մուտքագրեք URL-ը, որը կստանա ներկայացման և հրապարակման իրադարձությունները։"
+msgstr "Իրադարձությունները ստացող URL-ը՝ http կամ https հասցե։"
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.settings.webhookSecret"
@@ -34,11 +34,11 @@ msgstr "Ընտրովի գաղտնի բանալի՝ տվյալները HMAC SHA-2
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.settings.endpoints.description"
-msgstr "Գրանցեք մեկ կամ մի քանի վերջնակետ և ընտրեք, թե յուրաքանչյուրը որ իրադարձությունները ստանա։"
+msgstr "Գրանցեք մեկ կամ ավելի վերջնակետ և ընտրեք այն իրադարձությունները, որոնք ստանում է յուրաքանչյուրը։ Ոչ ակտիվ վերջնակետը պահպանվում է, բայց ոչինչ չի ստանում։ Ապագա համարներում պլանավորված հոդվածները «Հոդվածը հրապարակվեց» իրադարձությունն առաջացնում են միայն համարի հրապարակման պահին։"
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.event.submissionCreated"
-msgstr "Նոր ներկայացում"
+msgstr "Հայտի ներկայացումը սկսվեց"
 
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.event.publicationCreated"
@@ -91,3 +91,155 @@ msgstr "Փորձարկումը հաջողությամբ ուղարկվեց։ HTT
 #, fuzzy
 msgid "plugins.generic.ojsbrWebhook.settings.testFailedStatus"
 msgstr "Փորձարկումը ձախողվեց։ HTTP {$status} {$error}"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.submissionSubmitted"
+msgstr "Հայտի ներկայացումն ավարտվեց հեղինակի կողմից"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.submissionStatusChanged"
+msgstr "Հայտի կարգավիճակը փոխվեց"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.submissionDeleted"
+msgstr "Հայտը ջնջվեց"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.submissionFileUploaded"
+msgstr "Ֆայլը վերբեռնվեց"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.decisionRecorded"
+msgstr "Խմբագրական որոշումը գրանցվեց"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.decisionRecommended"
+msgstr "Խմբագրական առաջարկություն արվեց"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.participantAssigned"
+msgstr "Մասնակիցը նշանակվեց"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.participantRemoved"
+msgstr "Մասնակիցը հեռացվեց"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewAssigned"
+msgstr "Գրախոսը նշանակվեց"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewAccepted"
+msgstr "Գրախոսման հարցումն ընդունվեց"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewDeclined"
+msgstr "Գրախոսման հարցումը մերժվեց"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewSubmitted"
+msgstr "Գրախոսությունը ներկայացվեց"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewCancelled"
+msgstr "Գրախոսի նշանակումը չեղարկվեց"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewReinstated"
+msgstr "Գրախոսը վերականգնվեց"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.reviewConfirmed"
+msgstr "Գրախոսությունը հաստատվեց խմբագրի կողմից"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.publicationUnpublished"
+msgstr "Հոդվածի հրապարակումը չեղարկվեց"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.publicationVersionCreated"
+msgstr "Ստեղծվեց նոր տարբերակ"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.issuePublished"
+msgstr "Համարը հրապարակվեց"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.issueUnpublished"
+msgstr "Համարի հրապարակումը չեղարկվեց"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.event.all"
+msgstr "Բոլոր իրադարձությունները, ներառյալ ապագա տարբերակներում ավելացվողները"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.group.submission"
+msgstr "Հայտ"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.group.editorial"
+msgstr "Խմբագրական աշխատանքային ընթացք"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.group.review"
+msgstr "Գրախոսում"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.group.publication"
+msgstr "Հրապարակում"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.group.issue"
+msgstr "Համարներ"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.events"
+msgstr "Իրադարձություններ"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.active"
+msgstr "Ակտիվ"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.testEvent"
+msgstr "Փորձարկվող իրադարձություն"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.missingEvents"
+msgstr "Ընտրեք առնվազն մեկ իրադարձություն URL ունեցող յուրաքանչյուր վերջնակետի համար։"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries"
+msgstr "Վերջին առաքումներ"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.description"
+msgstr "Այս ամսագրի վերջին առաքման փորձերը՝ ներառյալ փորձարկումները։ Ձախողված առաքումն ավտոմատ կերպով մի քանի անգամ կրկնվում է։"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.empty"
+msgstr "Առաքումներ դեռ չկան։"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.date"
+msgstr "Ամսաթիվ"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.event"
+msgstr "Իրադարձություն"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.endpoint"
+msgstr "Վերջնակետ"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.result"
+msgstr "Արդյունք"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.attempt"
+msgstr "Փորձ"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.test"
+msgstr "փորձարկում"

@@ -17,6 +17,8 @@ namespace APP\plugins\generic\ojsbrWebhook\tests;
 use APP\plugins\generic\ojsbrWebhook\jobs\SendWebhook;
 use APP\plugins\generic\ojsbrWebhook\OjsbrWebhookPlugin;
 use APP\plugins\generic\ojsbrWebhook\OjsbrWebhookSettingsForm;
+use APP\plugins\generic\ojsbrWebhook\PayloadBuilder;
+use APP\plugins\generic\ojsbrWebhook\WebhookEvents;
 use APP\plugins\generic\ojsbrWebhook\WebhookSender;
 use APP\publication\Publication;
 use APP\submission\Submission;
@@ -33,6 +35,7 @@ use PKP\core\Registry;
 use PKP\form\validation\FormValidatorCSRF;
 use PKP\form\validation\FormValidatorPost;
 use PKP\job\exceptions\JobException;
+use PKP\observers\events\SubmissionSubmitted;
 use PKP\tests\PKPTestCase;
 
 class WebhookTest extends PKPTestCase
@@ -165,13 +168,27 @@ class WebhookTest extends PKPTestCase
             ['url' => '', 'events' => ['submission.created']],
             ['url' => 'ftp://c.example.org', 'events' => ['submission.created']],
             ['url' => 'https://b.example.org', 'events' => ['unknown']],
+            ['url' => 'https://d.example.org', 'events' => ['review.submitted', '*'], 'active' => false],
             'not an endpoint',
         ]);
 
+        // Saved before "active" existed: active. Events in the order of the form, wildcard first.
         $this->assertSame([
-            ['url' => 'https://a.example.org', 'secret' => 's', 'events' => ['submission.created', 'publication.created']],
+            ['url' => 'https://a.example.org', 'secret' => 's', 'events' => ['submission.created', 'publication.created'], 'active' => true],
+            ['url' => 'https://d.example.org', 'secret' => '', 'events' => ['*', 'review.submitted'], 'active' => false],
         ], OjsbrWebhookPlugin::normalizeEndpoints($json));
         $this->assertSame([], OjsbrWebhookPlugin::normalizeEndpoints('not json'));
+    }
+
+    public function testEveryEventHasALabelAndTheWildcardMatchesAll(): void
+    {
+        $this->assertCount(21, WebhookEvents::all());
+        $this->assertSame(WebhookEvents::all(), array_values(array_unique(WebhookEvents::all())));
+        $this->assertTrue(WebhookEvents::matches(['*'], WebhookEvents::ISSUE_PUBLISHED));
+        $this->assertTrue(WebhookEvents::matches(['submission.submitted'], 'submission.submitted'));
+        $this->assertFalse(WebhookEvents::matches(['submission.created'], 'submission.submitted'));
+        $this->assertTrue(WebhookEvents::isSubscribable('*'));
+        $this->assertFalse(WebhookEvents::isSubscribable('submission.unknown'));
     }
 
     public function testTheSettingsFormChecksThePostTheTokenAndTheUrls(): void
@@ -190,12 +207,16 @@ class WebhookTest extends PKPTestCase
         $form = new OjsbrWebhookSettingsForm($this->plugin(), 1);
         $form->setData('endpointUrl', ['0' => ' https://a.example.org ', '1' => 'https://b.example.org', 'new1' => '']);
         $form->setData('endpointSecret', ['0' => ' s ', '1' => '']);
-        $form->setData('endpointSubmission', ['0' => '1', 'new1' => '1']);
-        $form->setData('endpointPublication', ['0' => '1']);
+        $form->setData('endpointEvents', ['0' => ['publication.created', 'submission.submitted', 'bogus'], 'new1' => ['submission.created']]);
+        $form->setData('endpointActive', ['0' => '1']);
 
         $this->assertSame([
-            ['url' => 'https://a.example.org', 'secret' => 's', 'events' => ['submission.created', 'publication.created']],
+            ['url' => 'https://a.example.org', 'secret' => 's', 'events' => ['submission.submitted', 'publication.created'], 'active' => true],
         ], $form->endpointsFromInput());
+        // The row without events is kept to be shown again, and refused.
+        $this->assertCount(2, $form->rowsFromInput());
+        $this->assertFalse(OjsbrWebhookSettingsForm::everyUrlHasEvents((array) $form->getData('endpointUrl'), (array) $form->getData('endpointEvents')));
+        $this->assertTrue(OjsbrWebhookSettingsForm::everyUrlHasEvents(['https://a.example.org', ''], [['*']]));
     }
 
     public function testEventsAreQueuedOnlyWhereThePluginIsOn(): void
@@ -209,13 +230,13 @@ class WebhookTest extends PKPTestCase
         $plugin->handleSubmissionAdd('Submission::add', [$submission]);
         // Once per request, whatever calls the hook again.
         $plugin->handleSubmissionAdd('Submission::add', [$submission]);
-        Bus::assertDispatched(SendWebhook::class, 2);
+        Bus::assertDispatched(SendWebhook::class, 3);
 
         $elsewhere = new Submission();
         $elsewhere->setId(11);
         $elsewhere->setData('contextId', 8);
         $plugin->handleSubmissionAdd('Submission::add', [$elsewhere]);
-        Bus::assertDispatched(SendWebhook::class, 2);
+        Bus::assertDispatched(SendWebhook::class, 3);
     }
 
     public function testOnlyPublicationsThatBecomePublicAreAnnounced(): void
@@ -235,23 +256,115 @@ class WebhookTest extends PKPTestCase
         $published->setId(21);
         $published->setData('status', Submission::STATUS_PUBLISHED);
         $plugin->handlePublicationPublish('Publication::publish', [$published, $scheduled, $submission]);
-        // Only the endpoint that receives publication.created.
-        Bus::assertDispatched(SendWebhook::class, 1);
+        // Only the endpoints that receive publication.created: "b" has every event, "c" the wildcard.
+        Bus::assertDispatched(SendWebhook::class, 2);
+    }
+
+    public function testTheAuthorFinishingTheSubmissionIsAnEventOfItsOwn(): void
+    {
+        Bus::fake();
+        $plugin = $this->plugin([7 => true]);
+        $submission = new Submission();
+        $submission->setId(30);
+        $submission->setData('contextId', 7);
+        $submission->setData('submissionProgress', '');
+        $context = new \APP\journal\Journal();
+        $context->setId(7);
+
+        $plugin->handleSubmissionSubmitted(new SubmissionSubmitted($submission, $context));
+
+        // Only the endpoints that receive submission.submitted: "b" has every event, "c" the wildcard.
+        Bus::assertDispatched(SendWebhook::class, 2);
+        Bus::assertDispatched(SendWebhook::class, function (SendWebhook $job) {
+            $payload = json_decode($this->property($job, 'body'), true);
+            return $payload['event'] === 'submission.submitted'
+                && $payload['payloadVersion'] === 2
+                && $payload['submission']['isSubmitted'] === true
+                && $payload['id'] === $this->property($job, 'deliveryId');
+        });
+    }
+
+    public function testAStatusChangeIsSentOnlyWhenTheStatusChanges(): void
+    {
+        Bus::fake();
+        $plugin = $this->plugin([7 => true]);
+        $submission = new Submission();
+        $submission->setId(31);
+        $submission->setData('contextId', 7);
+        $submission->setData('status', Submission::STATUS_QUEUED);
+
+        $same = Submission::STATUS_QUEUED;
+        $plugin->handleSubmissionUpdateStatus('Submission::updateStatus', [&$same, Submission::STATUS_QUEUED, $submission]);
+        Bus::assertNotDispatched(SendWebhook::class);
+
+        $declined = Submission::STATUS_DECLINED;
+        $plugin->handleSubmissionUpdateStatus('Submission::updateStatus', [&$declined, Submission::STATUS_QUEUED, $submission]);
+        Bus::assertDispatched(SendWebhook::class, function (SendWebhook $job) {
+            $payload = json_decode($this->property($job, 'body'), true);
+            return $payload['event'] === 'submission.status_changed'
+                && $payload['statusChange']['previousStatusName'] === 'queued'
+                && $payload['statusChange']['statusName'] === 'declined'
+                && $payload['submission']['statusName'] === 'declined';
+        });
+    }
+
+    public function testAnInactiveEndpointReceivesNothing(): void
+    {
+        Bus::fake();
+        $plugin = $this->plugin([7 => true], [
+            ['url' => 'https://off.example.org', 'secret' => '', 'events' => ['*'], 'active' => false],
+        ]);
+        $submission = new Submission();
+        $submission->setId(32);
+        $submission->setData('contextId', 7);
+
+        $plugin->handleSubmissionAdd('Submission::add', [$submission]);
+        Bus::assertNotDispatched(SendWebhook::class);
+    }
+
+    public function testADeliveryCarriesItsIdAndAttempt(): void
+    {
+        $headers = WebhookSender::headers('', 'review.submitted', '{}', 'UA', 'abc-123', 3);
+        $this->assertSame('abc-123', $headers['X-OJSBR-Webhook-Delivery']);
+        $this->assertSame('3', $headers['X-OJSBR-Webhook-Attempt']);
+        $this->assertMatchesRegularExpression('/^\d+$/', $headers['X-OJSBR-Webhook-Timestamp']);
+        $this->assertMatchesRegularExpression('/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/', PayloadBuilder::uuid());
+    }
+
+    protected function property(object $object, string $name)
+    {
+        $property = new \ReflectionProperty($object, $name);
+        $property->setAccessible(true);
+        return $property->getValue($object);
     }
 
     public function testOnlyHooksThatExistInOjs34AreUsed(): void
     {
         preg_match_all("/Hook::add\\('([^']+)'/", (string) file_get_contents(dirname(__DIR__) . '/OjsbrWebhookPlugin.php'), $m);
-        $this->assertSame(['Submission::add', 'Publication::publish'], $m[1]);
+        $this->assertSame([
+            'Submission::add',
+            'Submission::updateStatus',
+            'Submission::delete::before',
+            'SubmissionFile::add',
+            'EventLog::add',
+            'Publication::publish',
+            'Publication::unpublish',
+            'Publication::version',
+            'IssueGridHandler::publishIssue',
+            'IssueGridHandler::unpublishIssue',
+        ], $m[1]);
+        // And the application events, which have no hook.
+        $this->assertTrue(class_exists(SubmissionSubmitted::class));
+        $this->assertTrue(class_exists(\PKP\observers\events\DecisionAdded::class));
     }
 
     /**
      * A plugin on in the given journals, whose endpoints are one per event plus one for both.
      */
-    protected function plugin(array $enabled = []): OjsbrWebhookPlugin
+    protected function plugin(array $enabled = [], ?array $endpoints = null): OjsbrWebhookPlugin
     {
-        return new class ($enabled) extends OjsbrWebhookPlugin {
-            public function __construct(private array $enabledIn)
+        return new class ($enabled, $endpoints) extends OjsbrWebhookPlugin {
+            public function __construct(private array $enabledIn, private ?array $endpointList)
             {
                 parent::__construct();
             }
@@ -263,9 +376,11 @@ class WebhookTest extends PKPTestCase
 
             public function getEndpoints(int $contextId): array
             {
-                return [
-                    ['url' => 'https://a.example.org', 'secret' => '', 'events' => [OjsbrWebhookPlugin::EVENT_SUBMISSION_CREATED]],
-                    ['url' => 'https://b.example.org', 'secret' => 's', 'events' => OjsbrWebhookPlugin::EVENTS],
+                return $this->endpointList ?? [
+                    ['url' => 'https://a.example.org', 'secret' => '', 'events' => [WebhookEvents::SUBMISSION_CREATED], 'active' => true],
+                    ['url' => 'https://b.example.org', 'secret' => 's', 'events' => WebhookEvents::all(), 'active' => true],
+                    ['url' => 'https://c.example.org', 'secret' => '', 'events' => [WebhookEvents::ALL], 'active' => true],
+                    ['url' => 'https://d.example.org', 'secret' => '', 'events' => [WebhookEvents::ALL], 'active' => false],
                 ];
             }
 

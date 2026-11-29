@@ -12,13 +12,13 @@ msgid "plugins.generic.ojsbrWebhook.displayName"
 msgstr "OJSBR Webhook"
 
 msgid "plugins.generic.ojsbrWebhook.description"
-msgstr "Envia webhooks quan es crea una tramesa o quan un article es publica realment."
+msgstr "Envia webhooks en esdeveniments de tramesa, revisió, decisió editorial, publicació i números."
 
 msgid "plugins.generic.ojsbrWebhook.settings.webhookUrl"
 msgstr "URL del webhook"
 
 msgid "plugins.generic.ojsbrWebhook.settings.webhookUrl.description"
-msgstr "Introduïu l'URL que rebrà els esdeveniments de tramesa i publicació."
+msgstr "L'URL que rep els esdeveniments: una adreça http o https."
 
 msgid "plugins.generic.ojsbrWebhook.settings.webhookSecret"
 msgstr "Secret del webhook"
@@ -27,10 +27,10 @@ msgid "plugins.generic.ojsbrWebhook.settings.webhookSecret.description"
 msgstr "Secret opcional per signar la càrrega amb HMAC SHA-256."
 
 msgid "plugins.generic.ojsbrWebhook.settings.endpoints.description"
-msgstr "Registreu un o més extrems i seleccioneu quins esdeveniments ha de rebre cadascun."
+msgstr "Registreu un o més extrems i trieu els esdeveniments que rep cadascun. Un extrem inactiu es conserva, però no rep res. Els articles programats en números futurs només activen «Article publicat» quan es publica el número."
 
 msgid "plugins.generic.ojsbrWebhook.event.submissionCreated"
-msgstr "Tramesa nova"
+msgstr "Tramesa iniciada"
 
 msgid "plugins.generic.ojsbrWebhook.event.publicationCreated"
 msgstr "Article publicat"
@@ -70,3 +70,117 @@ msgstr "Prova enviada correctament. HTTP {$status}"
 
 msgid "plugins.generic.ojsbrWebhook.settings.testFailedStatus"
 msgstr "La prova ha fallat. HTTP {$status} {$error}"
+
+msgid "plugins.generic.ojsbrWebhook.event.submissionSubmitted"
+msgstr "Tramesa completada per l'autor/a"
+
+msgid "plugins.generic.ojsbrWebhook.event.submissionStatusChanged"
+msgstr "Estat de la tramesa canviat"
+
+msgid "plugins.generic.ojsbrWebhook.event.submissionDeleted"
+msgstr "Tramesa suprimida"
+
+msgid "plugins.generic.ojsbrWebhook.event.submissionFileUploaded"
+msgstr "Fitxer carregat"
+
+msgid "plugins.generic.ojsbrWebhook.event.decisionRecorded"
+msgstr "Decisió editorial registrada"
+
+msgid "plugins.generic.ojsbrWebhook.event.decisionRecommended"
+msgstr "Recomanació editorial feta"
+
+msgid "plugins.generic.ojsbrWebhook.event.participantAssigned"
+msgstr "Participant assignat"
+
+msgid "plugins.generic.ojsbrWebhook.event.participantRemoved"
+msgstr "Participant eliminat"
+
+msgid "plugins.generic.ojsbrWebhook.event.reviewAssigned"
+msgstr "Revisor/a assignat"
+
+msgid "plugins.generic.ojsbrWebhook.event.reviewAccepted"
+msgstr "Sol·licitud de revisió acceptada"
+
+msgid "plugins.generic.ojsbrWebhook.event.reviewDeclined"
+msgstr "Sol·licitud de revisió rebutjada"
+
+msgid "plugins.generic.ojsbrWebhook.event.reviewSubmitted"
+msgstr "Revisió enviada"
+
+msgid "plugins.generic.ojsbrWebhook.event.reviewCancelled"
+msgstr "Revisor/a desassignat"
+
+msgid "plugins.generic.ojsbrWebhook.event.reviewReinstated"
+msgstr "Revisor/a restablert"
+
+msgid "plugins.generic.ojsbrWebhook.event.reviewConfirmed"
+msgstr "Revisió confirmada per l'editor/a"
+
+msgid "plugins.generic.ojsbrWebhook.event.publicationUnpublished"
+msgstr "Article despublicat"
+
+msgid "plugins.generic.ojsbrWebhook.event.publicationVersionCreated"
+msgstr "Nova versió creada"
+
+msgid "plugins.generic.ojsbrWebhook.event.issuePublished"
+msgstr "Número publicat"
+
+msgid "plugins.generic.ojsbrWebhook.event.issueUnpublished"
+msgstr "Número despublicat"
+
+msgid "plugins.generic.ojsbrWebhook.event.all"
+msgstr "Tots els esdeveniments, inclosos els que s'afegeixin en versions futures"
+
+msgid "plugins.generic.ojsbrWebhook.group.submission"
+msgstr "Tramesa"
+
+msgid "plugins.generic.ojsbrWebhook.group.editorial"
+msgstr "Flux de treball editorial"
+
+msgid "plugins.generic.ojsbrWebhook.group.review"
+msgstr "Revisió"
+
+msgid "plugins.generic.ojsbrWebhook.group.publication"
+msgstr "Publicació"
+
+msgid "plugins.generic.ojsbrWebhook.group.issue"
+msgstr "Números"
+
+msgid "plugins.generic.ojsbrWebhook.settings.events"
+msgstr "Esdeveniments"
+
+msgid "plugins.generic.ojsbrWebhook.settings.active"
+msgstr "Actiu"
+
+msgid "plugins.generic.ojsbrWebhook.settings.testEvent"
+msgstr "Esdeveniment per provar"
+
+msgid "plugins.generic.ojsbrWebhook.settings.missingEvents"
+msgstr "Seleccioneu almenys un esdeveniment per a cada extrem que tingui URL."
+
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries"
+msgstr "Lliuraments recents"
+
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.description"
+msgstr "Els darrers intents de lliurament d'aquesta revista, incloses les proves. Un lliurament fallit es torna a intentar automàticament unes quantes vegades."
+
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.empty"
+msgstr "Encara no hi ha cap lliurament."
+
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.date"
+msgstr "Data"
+
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.event"
+msgstr "Esdeveniment"
+
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.endpoint"
+msgstr "Extrem"
+
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.result"
+msgstr "Resultat"
+
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.attempt"
+msgstr "Intent"
+
+msgid "plugins.generic.ojsbrWebhook.settings.deliveries.test"
+msgstr "prova"
