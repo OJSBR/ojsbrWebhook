@@ -219,7 +219,7 @@ class PayloadBuilder
                 'fullName' => $author->getFullName(),
                 'email' => $author->getData('email'),
                 'orcid' => $author->getData('orcid') ?: null,
-                'affiliation' => $author->getLocalizedData('affiliation'),
+                'affiliation' => self::attempt(fn () => $author->getLocalizedAffiliationNamesAsString()) ?: null,
                 'country' => $author->getData('country') ?: null,
                 'isPrimaryContact' => (int) $author->getId() === self::int($publication->getData('primaryContactId')),
                 'includeInBrowse' => (bool) $author->getData('includeInBrowse'),

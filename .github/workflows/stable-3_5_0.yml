@@ -1,6 +1,6 @@
 # Tests run only on pushes to the stable branches (the merge), never on pull requests, other
 # branches or tags, so each change is tested once. To test a branch before merging: Actions →
-# ojsbrWebhook → Run workflow (or `gh workflow run stable-3_4_0.yml --ref <branch>`).
+# ojsbrWebhook → Run workflow (or `gh workflow run stable-3_5_0.yml --ref <branch>`).
 # Documentation-only changes do not run the tests.
 on:
   push:
@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   # Two combinations instead of four: both PHP versions and both databases are still covered
-  # (8.1 + MySQL, 8.2 + PostgreSQL), at half the runner time.
+  # (8.2 + MySQL, 8.3 + PostgreSQL), at half the runner time.
   ojsbrWebhook:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -26,17 +26,17 @@ jobs:
       matrix:
         include:
           - application: ojs
-            php-version: 8.1
+            php-version: 8.2
             database: mysql
           - application: ojs
-            php-version: 8.2
+            php-version: 8.3
             database: pgsql
     name: ojsbrWebhook (${{ matrix.application }}, ${{ matrix.php-version }}, ${{ matrix.database }})
     steps:
       - uses: pkp/pkp-github-actions@v1
         with:
-         node_version: 16
-         branch: 'stable-3_4_0'
+         node_version: 20
+         branch: 'stable-3_5_0'
          repository: pkp
          plugin: true
          dataset_inject: true
