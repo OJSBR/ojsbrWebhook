@@ -1,10 +1,10 @@
 # OJSBR Webhook — OJS plugin
 
-[![OJS](https://img.shields.io/badge/OJS-3.4-brightgreen)](https://pkp.sfu.ca/ojs/)
-[![Version](https://img.shields.io/badge/version-4.1.0.0-blue)](version.xml)
+[![OJS](https://img.shields.io/badge/OJS-3.5-brightgreen)](https://pkp.sfu.ca/ojs/)
+[![Version](https://img.shields.io/badge/version-5.1.0.0-blue)](version.xml)
 [![License](https://img.shields.io/badge/license-GPL--3.0-lightgrey)](LICENSE)
 
-**⬇️ Install package:** [OJS 3.4](https://github.com/OJSBR/ojsbrWebhook/releases/download/4.0.0.0/ojsbrWebhook-4.0.0.0.tar.gz) — or browse all [Releases](../../releases).
+**⬇️ Install package:** [OJS 3.5](https://github.com/OJSBR/ojsbrWebhook/releases/download/5.1.0.0/ojsbrWebhook-5.1.0.0.tar.gz) · [OJS 3.4](https://github.com/OJSBR/ojsbrWebhook/releases/download/4.0.0.0/ojsbrWebhook-4.0.0.0.tar.gz) — or browse all [Releases](../../releases).
 
 A generic plugin for **Open Journal Systems (OJS)** that sends HTTP webhooks along the whole
 editorial workflow — submission started and completed, files, editorial decisions, review steps,
@@ -18,6 +18,7 @@ an automation service) can react without polling OJS.
 
 | OJS version | Branch | Plugin release |
 |-------------|--------|----------------|
+| OJS 3.5.x   | [`stable-3_5_0`](../../tree/stable-3_5_0) | 5.1.0.0 |
 | OJS 3.4.x   | [`stable-3_4_0`](../../tree/stable-3_4_0) *(default)* | 4.0.0.0 |
 
 > **Upgrade from 1.0.0.x.** Earlier versions saved the endpoints and ran the *Test* button
@@ -83,7 +84,7 @@ is published.
 2. Enable **OJSBR Webhook** in the *Generic* plugins list.
 
 The package is also published to GitHub Packages on every push to a stable branch
-(`ghcr.io/ojsbr/ojsbrwebhook:3.4.latest`, pulled with [ORAS](https://oras.land)).
+(`ghcr.io/ojsbr/ojsbrwebhook:3.5.latest`, pulled with [ORAS](https://oras.land)).
 
 ## Configuration
 
@@ -223,6 +224,7 @@ de mensagens, automação) reajam sem ficar consultando o OJS.
 
 | Versão do OJS | Branch | Release do plugin |
 |---------------|--------|-------------------|
+| OJS 3.5.x     | [`stable-3_5_0`](../../tree/stable-3_5_0) | 5.1.0.0 |
 | OJS 3.4.x     | [`stable-3_4_0`](../../tree/stable-3_4_0) *(padrão)* | 4.0.0.0 |
 
 > **Atualização a partir da 1.0.0.x.** As versões anteriores salvavam os endpoints e rodavam o
@@ -275,7 +277,7 @@ agendado numa edição futura só fica público quando a edição é publicada.
 Instale em **Configurações → Website → Plugins → Enviar um novo plugin**, ou extraia a pasta em
 `plugins/generic/` (ficando `plugins/generic/ojsbrWebhook/`). Não renomeie a pasta. Depois ative
 o **OJSBR Webhook** na lista de plugins *Genéricos*. O pacote também sai no GitHub Packages
-(`ghcr.io/ojsbr/ojsbrwebhook:3.4.latest`).
+(`ghcr.io/ojsbr/ojsbrwebhook:3.5.latest`).
 
 ### Configuração
 

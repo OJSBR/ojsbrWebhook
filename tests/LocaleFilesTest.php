@@ -18,7 +18,7 @@ use PKP\tests\PKPTestCase;
 
 class LocaleFilesTest extends PKPTestCase
 {
-    /** Locale codes shipped by the plugin, as OJS 3.4 names them. */
+    /** Locale codes shipped by the plugin, as OJS 3.4 and 3.5 name them. */
     public const LOCALES = [
         'ar', 'az', 'bg', 'ca', 'cs', 'da', 'de', 'el', 'en', 'es', 'eu',
         'fa', 'fi', 'fr_CA', 'fr_FR', 'gl', 'hu', 'hy', 'id', 'it', 'ja', 'ka',

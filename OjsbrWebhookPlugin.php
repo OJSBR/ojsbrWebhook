@@ -23,7 +23,6 @@ use APP\submission\Submission;
 use Illuminate\Support\Facades\Event;
 use PKP\core\JSONMessage;
 use PKP\core\PKPApplication;
-use PKP\db\DAORegistry;
 use PKP\linkAction\LinkAction;
 use PKP\linkAction\request\AjaxModal;
 use PKP\log\event\EventLogEntry;
@@ -418,16 +417,17 @@ class OjsbrWebhookPlugin extends GenericPlugin
      */
     protected function reviewAssignment(EventLogEntry $entry, Submission $submission): ?ReviewAssignment
     {
-        /** @var \PKP\submission\reviewAssignment\ReviewAssignmentDAO $dao */
-        $dao = DAORegistry::getDAO('ReviewAssignmentDAO');
         $id = (int) ($entry->getData('reviewAssignmentId') ?: $entry->getData('reviewAssignment'));
         if ($id) {
-            $review = $dao->getById($id);
-            return $review instanceof ReviewAssignment && (int) $review->getSubmissionId() === (int) $submission->getId() ? $review : null;
+            $review = Repo::reviewAssignment()->get($id, (int) $submission->getId());
+            return $review instanceof ReviewAssignment ? $review : null;
         }
 
         $latest = null;
-        foreach ($dao->getBySubmissionId($submission->getId()) as $review) {
+        $reviews = Repo::reviewAssignment()->getCollector()
+            ->filterBySubmissionIds([(int) $submission->getId()])
+            ->getMany();
+        foreach ($reviews as $review) {
             if (!$review->getDateAcknowledged() || ($entry->getData('round') && (int) $review->getRound() !== (int) $entry->getData('round'))) {
                 continue;
             }
