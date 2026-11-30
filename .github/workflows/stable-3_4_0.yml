@@ -3,7 +3,9 @@
 # ojsbrWebhook → Run workflow (or `gh workflow run stable-3_5_0.yml --ref <branch>`).
 # Documentation-only changes do not run the tests.
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - 'ci/port-3_5_0'
 name: ojsbrWebhook
 # A new push to the same branch cancels the run still going.
 concurrency:
