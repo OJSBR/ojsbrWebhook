@@ -15,7 +15,7 @@ node plugins/generic/ojsbrWebhook/tests/receiver.js 3399 &
 receiver=$!
 sleep 1
 
-npx cypress run  --headless --browser chrome  --config '{"specPattern":["plugins/generic/ojsbrWebhook/cypress/tests/functional/*.cy.js"]}'
+npx cypress run  --headless --browser electron  --config '{"specPattern":["plugins/generic/ojsbrWebhook/cypress/tests/functional/*.cy.js"]}'
 cypress=$?
 [ $cypress -ne 0 ] && status=$cypress
 
